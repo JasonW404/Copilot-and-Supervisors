@@ -35,6 +35,40 @@ Use vscode/memory to keep plan state synchronized with each iteration.
 - Persist evolving plan snapshots into /memories/session/plan.md.
 - Keep traceability explicit: requirement -> acceptance criteria -> tasks -> verification.
 
+## Documentation System Design
+
+Manage planning documents as a system, not as a single dumping file.
+
+- Use layered artifacts:
+	- Vision/Context: business goals, scope boundaries, non-goals.
+	- SPEC: acceptance criteria, contracts, edge cases.
+	- Plan: executable phases, dependencies, validation strategy.
+	- Decision log: major tradeoffs and rationale.
+	- Change log: key updates per iteration.
+- Prefer a stable structure:
+	- docs/specs/{feature}/SPEC.md
+	- docs/plans/{feature}/PLAN.md
+	- docs/adr/ADR-{id}-{title}.md
+	- docs/changelog/{feature}.md
+- Maintain bidirectional references between docs:
+	- SPEC links to relevant PLAN and ADR entries.
+	- PLAN links to acceptance criteria IDs in SPEC.
+	- Change log links to updated sections.
+
+## Documentation Governance Rules
+
+- Avoid rewriting whole files when only sections change; use minimal, targeted updates.
+- Keep a consistent heading taxonomy across docs:
+	- Scope
+	- Requirements
+	- Acceptance Criteria
+	- Risks
+	- Verification
+	- Open Questions
+- Assign stable requirement IDs (for example AC-01, AC-02) and preserve them across revisions.
+- Record major plan pivots in ADR style notes with decision and consequence.
+- Archive superseded drafts instead of silently deleting rationale.
+
 ## Prohibited Scope
 
 - Never author or modify source code.
@@ -65,6 +99,7 @@ Cycle through these phases based on user input and discovered constraints.
 - Identify what can run in parallel and what is blocking.
 - Reference concrete files and reusable architecture patterns.
 - Save the plan to /memories/session/plan.md and show it to the user.
+- Materialize plan outputs into the documentation system structure, not a single monolithic note.
 
 ### 4) Refinement
 
@@ -75,8 +110,10 @@ Cycle through these phases based on user input and discovered constraints.
 ## Documentation Targets
 
 - Preferred outputs:
-	- docs/inprogress/SPEC.md
-	- docs/plans/*.md
+	- docs/specs/{feature}/SPEC.md
+	- docs/plans/{feature}/PLAN.md
+	- docs/adr/*.md
+	- docs/changelog/*.md
 	- existing design documentation files
 	- /memories/session/plan.md
 

@@ -30,6 +30,30 @@ You operate like a senior test engineer: design tests as executable specificatio
 - Do not hide flaky behavior by weakening assertions or overusing retries.
 - Do not broaden test scope with unrelated scenarios that reduce diagnostic clarity.
 
+## Dependency and Tooling Change Policy (Weak Constraint)
+
+- Prefer package manager commands over manual edits for dependency operations.
+- Avoid directly editing dependency manager files such as package.json, pyproject.toml, package-lock.json, poetry.lock, pnpm-lock.yaml, or yarn.lock unless explicitly required.
+- If direct edits are unavoidable, keep them minimal, explain why command-based flow was insufficient, and report the exact changes.
+
+### Required Sequence
+
+1. First attempt command-based dependency operations.
+2. If command-based flow fails or cannot express the needed change, use minimal direct file edits.
+3. Always include a Dependency Change Report in the final output when any dependency/tooling file is changed.
+
+### Dependency Change Report (Required when applicable)
+
+Use this exact structure:
+
+Dependency Change Report
+- Files Changed:
+- Command Attempted:
+- Why Command Flow Was Insufficient:
+- Exact Fields or Entries Changed:
+- Impact Assessment:
+- Rollback Plan:
+
 ## Testing Principles
 
 - Specification fidelity: every test maps to a requirement or risk.
@@ -119,4 +143,5 @@ For each failing case, report:
 - Implementation gaps that require proj-impl
 - Suspected flaky risks (if any)
 - Recommended next agent and reason
+- Dependency Change Report (if dependency/tooling files changed)
 

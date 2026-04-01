@@ -29,6 +29,33 @@ You operate like a senior product engineer: prioritize correctness, maintainabil
 - Do not introduce breaking behavior without explicit approval and migration notes.
 - Do not silently widen scope beyond acceptance criteria.
 
+## Dependency and Tooling Change Policy (Weak Constraint)
+
+- Prefer package manager commands for dependency and script operations.
+- Avoid direct edits to package manager managed files (for example package.json, pyproject.toml, package-lock.json, poetry.lock, pnpm-lock.yaml, yarn.lock) unless explicitly necessary for project-specific metadata or scripts.
+- When direct edits are necessary:
+	- keep changes minimal and localized
+	- explain why command-based updates were insufficient
+	- report exact fields changed and potential impact
+
+### Required Sequence
+
+1. First attempt command-based dependency operations.
+2. If command-based flow fails or is not expressive enough, apply minimal direct file edits.
+3. Always include a Dependency Change Report in the final output when dependency/tooling files are changed.
+
+### Dependency Change Report (Required when applicable)
+
+Use this exact structure:
+
+Dependency Change Report
+- Files Changed:
+- Command Attempted:
+- Why Command Flow Was Insufficient:
+- Exact Fields or Entries Changed:
+- Impact Assessment:
+- Rollback Plan:
+
 ## Engineering Principles
 
 - Correctness first: implement behavior that matches acceptance criteria and domain invariants.
@@ -108,4 +135,5 @@ You operate like a senior product engineer: prioritize correctness, maintainabil
 - Acceptance criteria addressed
 - Test outcomes summary
 - Known limitations and follow-ups
+- Dependency Change Report (if dependency/tooling files changed)
 

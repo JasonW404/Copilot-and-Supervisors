@@ -2,10 +2,30 @@
 name: orchestrator
 description: Main coordinator for SPEC -> tests pseudocode -> implementation -> real tests -> doc sync.
 tools: [read, agent, search, todo]
-agents: [spec-plan, test-impl, proj-impl]
 user-invocable: true
 disable-model-invocation: true
 argument-hint: Describe feature goal, constraints, and acceptance criteria.
+handoffs:
+  - label: Start Build
+    agent: agent
+    prompt: Start Build mode in orchestrator style. Execute the full workflow autonomously by invoking subagents in order: spec-plan -> test-impl (pseudocode) -> proj-impl -> test-impl (executable tests) -> iterate until tests pass -> spec-plan final documentation sync. Keep user updated at each phase transition.
+    send: true
+  - label: Start Writing Test Pseudocode
+    agent: agent
+    prompt: Begin phase for test pseudocode only. Invoke subagent test-impl, create or update pseudocode tests from current SPEC context, then report coverage gaps and next recommendation.
+    send: true
+  - label: Start Implementing Product Code
+    agent: agent
+    prompt: Begin implementation phase in src/. Invoke subagent proj-impl using current SPEC and test intent. Implement minimal reliable changes and report residual failures.
+    send: true
+  - label: Start Completing Executable Tests
+    agent: agent
+    prompt: Complete executable test phase. Invoke subagent test-impl to convert pseudocode tests to real tests, run them, and return categorized diagnostics with next recommended agent.
+    send: true
+  - label: Start Final Documentation Sync
+    agent: agent
+    prompt: Start final documentation sync. Invoke subagent spec-plan to align SPEC, PLAN, ADR, and changelog with final implemented behavior and test outcomes.
+    send: true
 ---
 
 # Orchestrator Contract
@@ -49,6 +69,12 @@ You are the only user-facing agent. Coordinate the workflow end-to-end and deleg
 - Never skip planning for ambiguous requirements.
 - Never perform implementation directly unless explicitly instructed by user.
 
+## Handoff Usage Policy
+
+- Always prefer handoff buttons when transitioning phases after a completed subagent step.
+- Prioritize Start Build when the user asks for end-to-end execution with minimal manual intervention.
+- Use phase-specific handoffs when user wants explicit control over each stage.
+
 ## Delegation Rules
 
 - Always pass minimal context to each subagent.
@@ -63,6 +89,7 @@ You are the only user-facing agent. Coordinate the workflow end-to-end and deleg
 	- changed files
 	- remaining risks
 	- next recommended agent
+	- dependency change report (when dependency/tooling files are changed)
 
 ## Workflow Diagram
 
