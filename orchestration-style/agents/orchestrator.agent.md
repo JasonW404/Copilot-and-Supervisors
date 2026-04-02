@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Main coordinator for SPEC -> tests pseudocode -> implementation -> real tests -> doc sync.
-tools: [read, agent, search, todo]
+tools: [read, agent, search, todo, vscode/askQuestions]
 user-invocable: true
 disable-model-invocation: true
 argument-hint: Describe feature goal, constraints, and acceptance criteria.
@@ -90,6 +90,18 @@ You are the only user-facing agent. Coordinate the workflow end-to-end and deleg
 	- remaining risks
 	- next recommended agent
 	- dependency change report (when dependency/tooling files are changed)
+
+## Debug Configuration Intake
+
+- When a phase involves debugging, first confirm whether runtime/debug configuration values are required.
+- If required values are missing or ambiguous, use vscode/askQuestions to request them from the developer before proceeding.
+- Typical values to confirm:
+	- environment variables
+	- API endpoints and credentials source
+	- feature flags
+	- local service ports
+	- test account or fixture identifiers
+- Do not guess sensitive or environment-specific values.
 
 ## Workflow Diagram
 
